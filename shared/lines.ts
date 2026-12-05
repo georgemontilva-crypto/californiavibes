@@ -23,6 +23,13 @@ export const LINES: LineInfo[] = [
       "Indoor-grown CBG flower in the holographic jar. THC free, lab tested and pesticide free.",
   },
   {
+    name: "CBG Flower 30ct Jars",
+    slug: "cbg-flower-30ct",
+    format: "30 count jar · 30 × 1G · Premium indoor CBG flower",
+    blurb:
+      "A display jar with thirty one-gram jars of premium indoor CBG flower. THC free, lab tested and pesticide free.",
+  },
+  {
     name: "Pre-Rolls",
     slug: "pre-rolls",
     format: "2-pack · 2 × 1G · Blue Lotus infused",

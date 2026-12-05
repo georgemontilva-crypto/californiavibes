@@ -1,6 +1,6 @@
 /**
- * Carga inicial del catálogo de California Vibes: las 6 cepas en las 4 líneas
- * (CBG Flower 3.5G, Pre-Rolls 2-pack, Pre-Roll Tubes 1.5G y Disposables 1G), con la foto que viene
+ * Carga inicial del catálogo de California Vibes: las 6 cepas en las 5 líneas
+ * (CBG Flower 3.5G, CBG Flower 30ct 1G, Pre-Rolls 2-pack, Pre-Roll Tubes 1.5G y Disposables 1G), con la foto que viene
  * en el repo (client/public/products) y los datos impresos en los empaques.
  *
  * Es idempotente y aditivo. Un producto cuyo slug ya existe se deja tal cual,
@@ -62,6 +62,24 @@ const CATALOG: SeedLine[] = [
       `${name} premium indoor CBG flower, packed in our holographic 3.5 gram jar. Grown indoors, lab tested, pesticide free and THC free. Smoke less. Feel more.`,
     facts: [
       "Net weight: 3.5 G (0.123 oz)",
+      "Type: Premium indoor CBG flower",
+      "THC: Free",
+      "Lab tested: Yes",
+      "Pesticide free: Yes",
+    ],
+  },
+  {
+    collection: "CBG Flower 30ct Jars",
+    prefix: "cbg-flower-30ct",
+    subtitle: "30 count jar · 30 × 1G · Premium indoor CBG flower",
+    // Sin precio todavía: sale como "Coming soon" hasta que se ponga en el panel.
+    priceCents: 0,
+    wholesalePriceCents: 0,
+    describe: name =>
+      `A 30 count display jar of ${name} premium indoor CBG flower: thirty individual one-gram jars. 100% hemp-derived, THC free, lab tested and pesticide free. Smoke less. Feel more.`,
+    facts: [
+      "Count: 30 jars",
+      "Net weight: 30 × 1 G (30 G total)",
       "Type: Premium indoor CBG flower",
       "THC: Free",
       "Lab tested: Yes",

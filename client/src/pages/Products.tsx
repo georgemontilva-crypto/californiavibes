@@ -45,8 +45,9 @@ export default function Products() {
   return (
     <PublicLayout>
       <PageHeader title="Products" eyebrow="Shop California Vibes">
-        Six strains in four formats: CBG flower, blue lotus pre-rolls,
-        single pre-roll tubes and disposables. THC free and lab tested.
+        Six strains in five formats: CBG flower in 3.5G jars and 30 count
+        jars, blue lotus pre-rolls, single pre-roll tubes and disposables. THC
+        free and lab tested.
       </PageHeader>
 
       <div className="container py-10">

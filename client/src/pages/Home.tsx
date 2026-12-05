@@ -219,7 +219,7 @@ function ClaimsTicker() {
 }
 
 /* ─── Strain picker ─────────────────────────────────────────────────────────
-   Six strains, four formats each. Picking a strain repaints the section in
+   Six strains, five formats each. Picking a strain repaints the section in
    that pack's colour and lays its formats side by side. */
 
 function StrainPicker({
@@ -251,7 +251,7 @@ function StrainPicker({
       />
       <div className="container relative">
         <div className="text-center">
-          <p className="eyebrow">Six strains · Four formats</p>
+          <p className="eyebrow">Six strains · Five formats</p>
           <h2 className="mt-3 text-5xl text-cream md:text-7xl">
             Pick your <span className="script text-logo normal-case">vibe</span>
           </h2>
@@ -357,7 +357,7 @@ function StrainCarousel({
       <ul
         ref={ref}
         onScroll={onScroll}
-        className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-4"
+        className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-3 xl:grid-cols-5"
         aria-label="Formats"
       >
         {items.map(p => (

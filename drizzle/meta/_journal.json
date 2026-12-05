@@ -43,6 +43,13 @@
       "when": 1795717672944,
       "tag": "0005_pre_roll_tubes",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1796486056929,
+      "tag": "0006_cbg_flower_30ct",
+      "breakpoints": true
     }
   ]
 }
