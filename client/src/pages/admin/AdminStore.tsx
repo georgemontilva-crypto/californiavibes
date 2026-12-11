@@ -7,7 +7,6 @@ import {
   inputClass,
 } from "@/components/AdminLayout";
 import { trpc } from "@/lib/trpc";
-import { DEFAULT_LAB_REPORTS_URL } from "@shared/const";
 import { formatMoney, parseMoney, US_STATES } from "@shared/store";
 import { Loader2, Save } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -17,7 +16,6 @@ export default function AdminStore() {
   const utils = trpc.useUtils();
   const config = trpc.store.config.useQuery();
   const [form, setForm] = useState<{
-    labReportsUrl: string;
     shipping: string;
     freeOver: string;
     blocked: string[];
@@ -27,7 +25,6 @@ export default function AdminStore() {
   useEffect(() => {
     if (config.data && !form) {
       setForm({
-        labReportsUrl: config.data.labReportsUrl,
         shipping: (config.data.shippingCents / 100).toFixed(2),
         freeOver: (config.data.freeShippingOverCents / 100).toFixed(2),
         blocked: config.data.blockedStates,
@@ -85,7 +82,6 @@ export default function AdminStore() {
                 return;
               }
               save.mutate({
-                labReportsUrl: form.labReportsUrl.trim(),
                 shippingCents,
                 freeShippingOverCents,
                 blockedStates: form.blocked,
@@ -93,20 +89,6 @@ export default function AdminStore() {
               });
             }}
           >
-            <Card
-              title="Lab reports button"
-              description="Where the LAB REPORTS button in the menu and on the pages takes visitors."
-            >
-              <Field label="Link" hint="Leave empty to go back to the original Dropbox folder.">
-                <input
-                  value={form.labReportsUrl}
-                  onChange={e => setForm({ ...form, labReportsUrl: e.target.value })}
-                  placeholder={DEFAULT_LAB_REPORTS_URL}
-                  className={inputClass}
-                />
-              </Field>
-            </Card>
-
             <Card title="Shipping" description="One flat rate per order, free above a subtotal.">
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field label="Flat rate (USD)">

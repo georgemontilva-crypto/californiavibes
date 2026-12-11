@@ -1,4 +1,7 @@
+import { readFileSync, statSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { BUNDLED_REPORT_GROUPS, bundledReportsFor } from "./bundledReports";
 import { isHexColor, parseFacts } from "./const";
 import { groupByLine, lineSlug, LINES } from "./lines";
 import { parseMoney, parseStateList, shippingFor, subtotalOf } from "./store";
@@ -82,5 +85,38 @@ describe("store rules", () => {
 
   it("normalises a state list and drops unknown codes", () => {
     expect(parseStateList("la, tx ,  zz; LA")).toEqual(["LA", "TX"]);
+  });
+});
+
+describe("bundled lab reports", () => {
+  const root = path.resolve(import.meta.dirname, "..");
+  const sql = readFileSync(path.join(root, "drizzle/0007_bundled_lab_reports.sql"), "utf8");
+
+  it("ships every PDF in client/public, at the size it declares", () => {
+    for (const group of BUNDLED_REPORT_GROUPS) {
+      for (const r of group.reports) {
+        expect(statSync(path.join(root, "client/public", r.fileUrl)).size).toBe(r.sizeBytes);
+      }
+    }
+  });
+
+  it("is loaded by migration 0007 for every line that shares it", () => {
+    for (const group of BUNDLED_REPORT_GROUPS) {
+      for (const r of group.reports) {
+        const stmt = sql.split("\n").find(l => l.includes(`'${r.fileUrl}'`));
+        expect(stmt, r.fileUrl).toBeDefined();
+        expect(stmt).toContain(`'${group.lab}'`);
+        expect(stmt).toContain(`'${group.batch}'`);
+        for (const line of group.lines) expect(stmt).toContain(`'${line}-${r.strain}'`);
+      }
+    }
+  });
+
+  it("gives the 3.5G and 30ct flower the same certificate", () => {
+    expect(bundledReportsFor("cbg-flower", "gelato")).toEqual(
+      bundledReportsFor("cbg-flower-30ct", "gelato")
+    );
+    expect(bundledReportsFor("disposable", "skunk-og")).toHaveLength(1);
+    expect(bundledReportsFor("pre-rolls", "gelato")).toHaveLength(0);
   });
 });

@@ -13,13 +13,6 @@ export const BRAND_TAGLINE = "Premium Botanicals";
 export const BRAND_SLOGAN = "Smoke less. Feel more.";
 
 /**
- * Where the LAB REPORTS button goes: the shared Dropbox folder with every
- * certificate. The admin can point it somewhere else under Store settings.
- */
-export const DEFAULT_LAB_REPORTS_URL =
-  "https://www.dropbox.com/scl/fo/cv4o9gdup08u0j1esrvfz/ABOYFsfWB1ABixJjy2E_EZ0?rlkey=1o8domgfc1agqdogp1zmpvy7g&st=ztij7x2q&dl=0";
-
-/**
  * Contact details. These are the defaults; the admin can override each one
  * under Settings without a deploy.
  */
@@ -51,7 +44,6 @@ export type SettingKey = (typeof SETTING_KEYS)[number];
  * plain key/value table.
  */
 export const DEFAULT_STORE = {
-  labReportsUrl: DEFAULT_LAB_REPORTS_URL,
   /** Flat shipping per order, in cents. */
   shippingCents: 599,
   /** Orders at or above this subtotal ship free, in cents. 0 turns it off. */
@@ -65,7 +57,6 @@ export const DEFAULT_STORE = {
 export type StoreSettings = typeof DEFAULT_STORE;
 
 export const STORE_SETTING_KEYS = [
-  "labReportsUrl",
   "shippingCents",
   "freeShippingOverCents",
   "blockedStates",

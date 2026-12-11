@@ -1,4 +1,3 @@
-import { LabReportsButton } from "@/components/Brand";
 import { PageHeader, PublicLayout } from "@/components/PublicLayout";
 import { ReportRow } from "@/components/ReportRow";
 import {
@@ -54,17 +53,11 @@ export default function LabReports() {
   return (
     <PublicLayout>
       <PageHeader title="Lab reports" eyebrow="Tested batch by batch">
-        Every product is third-party lab tested. Open the full folder of
-        certificates, or find a product below.
+        Every product is third-party lab tested. Find your product or batch
+        number below and open its certificate of analysis.
       </PageHeader>
 
       <div className="container py-10">
-        <div className="mb-8 flex flex-col items-start gap-4 rounded-[2rem] bg-dusk p-6 ring-1 ring-rule sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-lg text-cream/85">
-            All of our certificates of analysis live in one shared folder.
-          </p>
-          <LabReportsButton className="btn btn-gold" label="Open all lab reports" />
-        </div>
         <div className="relative max-w-xl">
           <label htmlFor="report-search" className="sr-only">
             Strain or batch number
@@ -101,7 +94,11 @@ export default function LabReports() {
             </p>
           ) : all.length === 0 ? (
             <EmptyState title="Lab reports coming soon">
-              Use the button above to open the folder with every certificate.
+              Certificates are being added.{" "}
+              <Link href="/contact" className="underline underline-offset-4 hover:text-cream">
+                Ask us for a report
+              </Link>{" "}
+              in the meantime.
             </EmptyState>
           ) : groups.length === 0 ? (
             <EmptyState title={`No report matches "${query.trim()}"`}>
@@ -156,12 +153,14 @@ export default function LabReports() {
                         ) : (
                           <div className="flex flex-col gap-3 self-center sm:flex-row sm:items-center sm:justify-between">
                             <span className="self-start rounded-full border-2 border-accent px-4 py-1 text-sm font-bold uppercase tracking-wider text-accent">
-                              In the folder
+                              Report coming soon
                             </span>
-                            <LabReportsButton
+                            <Link
+                              href="/contact"
                               className="inline-flex items-center gap-1.5 text-haze underline-offset-4 hover:text-cream hover:underline"
-                              label="Open the lab reports folder"
-                            />
+                            >
+                              Ask us for it
+                            </Link>
                           </div>
                         )}
                       </li>

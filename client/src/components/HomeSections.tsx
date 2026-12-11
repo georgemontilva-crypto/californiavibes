@@ -17,13 +17,11 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
     q: "Where can I read the lab reports?",
     a: (
       <>
-        Every certificate of analysis is in our lab reports folder, linked from
-        the <strong>Lab Reports</strong> button at the top of every page. You
-        can also see them{" "}
+        Every certificate of analysis is on our{" "}
         <Link href="/lab-reports" className="underline underline-offset-4 hover:text-cream">
-          product by product
-        </Link>
-        .
+          Lab Reports
+        </Link>{" "}
+        page, product by product, and on each product's own page.
       </>
     ),
   },

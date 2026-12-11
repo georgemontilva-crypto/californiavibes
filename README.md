@@ -2,8 +2,8 @@
 
 Tienda de la marca (CBG Flower, CBG Flower 30ct Jars, Pre-Rolls, Pre-Roll Tubes y Disposables, 6 cepas cada una) con
 carrito, checkout, pedidos, reportes de laboratorio y un panel para manejarlo
-todo. El botón **LAB REPORTS** del menú abre la carpeta de Dropbox con todos los
-COA (el link se cambia en `/admin/store`).
+todo. El botón **LAB REPORTS** del menú lleva a `/lab-reports`, donde están los
+COA de cada producto dentro del propio sitio (ya no se usa Dropbox).
 
 | Ruta | Qué es |
 |---|---|
@@ -14,7 +14,7 @@ COA (el link se cambia en `/admin/store`).
 | `/order/:number` | Confirmación del pedido |
 | `/wholesale` | Login de mayoristas y formulario para solicitar cuenta |
 | `/wholesale/reset` | Elegir contraseña nueva desde el link del email |
-| `/lab-reports` | Reportes subidos desde el panel, por producto, más el botón a Dropbox |
+| `/lab-reports` | Todos los COA por producto, con buscador por cepa o número de lote |
 | `/about` | About Us |
 | `/contact` | Contact Us: formulario + datos de la empresa |
 | `/admin` | Panel: pedidos, productos y precios, lab reports, videos, mensajes, ajustes de tienda, contacto, admins |
@@ -137,10 +137,12 @@ botón **Repair file links** de `/admin/lab-reports` las reescribe.
   (válido 1 hora, sirve una sola vez; necesita Resend). Si el comprador no
   recibe el email, en el panel de Wholesale hay *Set a new password*.
 - **Lab Reports**: elegir el producto y subir el PDF. Sale en la página del
-  producto y en `/lab-reports`.
+  producto y en `/lab-reports`. Los COA de CBG Flower (3.5G y 30ct comparten el
+  mismo) y de Disposables vienen dentro del sitio en `client/public/coa/` y se
+  cargan solos con la migración 0007 (lista en `shared/bundledReports.ts`).
 - **Videos**: clips verticales (9:16) en MP4. El marcado con estrella sale en el
   hero del Home; los demás, en la sección "Catch the vibes".
-- **Store settings**: link del botón LAB REPORTS (Dropbox), envío fijo, envío
+- **Store settings**: envío fijo, envío
   gratis desde, y estados a los que no se envía.
 - **Messages** / **Contact details** / **Admin users**: igual que siempre.
 

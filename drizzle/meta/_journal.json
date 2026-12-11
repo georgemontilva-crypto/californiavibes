@@ -50,6 +50,13 @@
       "when": 1796486056929,
       "tag": "0006_cbg_flower_30ct",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "5",
+      "when": 1796952600000,
+      "tag": "0007_bundled_lab_reports",
+      "breakpoints": true
     }
   ]
 }

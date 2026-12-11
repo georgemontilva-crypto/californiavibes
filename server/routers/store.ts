@@ -29,7 +29,6 @@ function toCents(raw: string | undefined, fallback: number): number {
 export async function storeSettings(): Promise<StoreSettings> {
   const s = await db.getSettings().catch(() => ({}) as Record<string, string>);
   return {
-    labReportsUrl: s.labReportsUrl?.trim() || DEFAULT_STORE.labReportsUrl,
     shippingCents: toCents(s.shippingCents, DEFAULT_STORE.shippingCents),
     freeShippingOverCents: toCents(
       s.freeShippingOverCents,
@@ -326,11 +325,6 @@ export const storeRouter = appRouterFactory({
   updateSettings: adminAuthedProcedure
     .input(
       z.object({
-        labReportsUrl: z
-          .string()
-          .trim()
-          .max(1000)
-          .refine(v => v === "" || /^https:\/\//i.test(v), "Paste the full link, starting with https://"),
         shippingCents: z.number().int().min(0).max(100000),
         freeShippingOverCents: z.number().int().min(0).max(10000000),
         blockedStates: z.array(z.string()).max(60),
@@ -338,7 +332,6 @@ export const storeRouter = appRouterFactory({
       })
     )
     .mutation(async ({ input }) => {
-      await db.setSetting("labReportsUrl", input.labReportsUrl);
       await db.setSetting("shippingCents", String(input.shippingCents));
       await db.setSetting("freeShippingOverCents", String(input.freeShippingOverCents));
       await db.setSetting("blockedStates", parseStateList(input.blockedStates.join(",")).join(","));

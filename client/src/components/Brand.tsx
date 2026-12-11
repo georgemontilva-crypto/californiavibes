@@ -1,6 +1,6 @@
-import { useStoreConfig } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
-import { ArrowUpRight, Crown, FlaskConical, Gem, Leaf, ShieldCheck } from "lucide-react";
+import { Link } from "wouter";
+import { Crown, FlaskConical, Gem, Leaf, ShieldCheck } from "lucide-react";
 
 /** The strain name in its label pill: crown, script name, crown. */
 export function StrainPill({
@@ -62,7 +62,7 @@ export function AgeBadge({ className }: { className?: string }) {
   );
 }
 
-/** Opens the Dropbox folder with every certificate (URL from Store settings). */
+/** Goes to the Lab Reports page, where every certificate lives on the site. */
 export function LabReportsButton({
   className,
   label = "Lab reports",
@@ -70,12 +70,10 @@ export function LabReportsButton({
   className?: string;
   label?: string;
 }) {
-  const { labReportsUrl } = useStoreConfig();
   return (
-    <a href={labReportsUrl} target="_blank" rel="noopener noreferrer" className={className}>
+    <Link href="/lab-reports" className={className}>
       <FlaskConical className="h-4 w-4" />
       {label}
-      <ArrowUpRight className="h-4 w-4 opacity-70" />
-    </a>
+    </Link>
   );
 }

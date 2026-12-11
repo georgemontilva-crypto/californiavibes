@@ -4,7 +4,6 @@ import { AgeBadge } from "@/components/Brand";
 import { CartDrawer } from "@/components/CartDrawer";
 import { Emblem, Palm, Wordmark } from "@/components/Logo";
 import { useCart } from "@/lib/cart";
-import { useStoreConfig } from "@/lib/catalog";
 import { trpc } from "@/lib/trpc";
 import { cn } from "@/lib/utils";
 import { BRAND_NAME, BRAND_SLOGAN, DEFAULT_CONTACT } from "@shared/const";
@@ -15,14 +14,12 @@ import { Link, useLocation } from "wouter";
 
 type NavItem = { label: string; href: string; external?: boolean };
 
-/** LAB REPORTS opens the shared Dropbox folder; its URL comes from the store settings. */
 function useNav(): NavItem[] {
-  const { labReportsUrl } = useStoreConfig();
   return [
     { label: "Home", href: "/" },
     { label: "About Us", href: "/about" },
     { label: "Products", href: "/products" },
-    { label: "Lab Reports", href: labReportsUrl, external: true },
+    { label: "Lab Reports", href: "/lab-reports" },
     { label: "Contact Us", href: "/contact" },
   ];
 }

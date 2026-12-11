@@ -464,16 +464,11 @@ function LabBand() {
                 Every batch, <span className="script text-gold normal-case">tested</span>
               </h2>
               <p className="mt-3 text-lg text-cream/85">
-                Read the certificate of analysis for any product. All our lab
-                reports are in one folder.
+                Read the certificate of analysis for any product, right here on
+                our site.
               </p>
             </div>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <LabReportsButton className="btn btn-gold" label="Open lab reports" />
-              <Link href="/lab-reports" className="btn btn-ghost !bg-black/30">
-                By product
-              </Link>
-            </div>
+            <LabReportsButton className="btn btn-gold" label="Open lab reports" />
           </div>
         </div>
       </div>

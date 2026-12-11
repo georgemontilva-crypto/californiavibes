@@ -3,12 +3,12 @@ import { Price, ProductCard, useAddToCart } from "@/components/ProductCard";
 import { ProductShot } from "@/components/ProductShot";
 import { PublicLayout } from "@/components/PublicLayout";
 import { QtyStepper } from "@/components/QtyStepper";
-import { accentStyle, canBuy, useStoreConfig, useTitle } from "@/lib/catalog";
+import { accentStyle, canBuy, useTitle } from "@/lib/catalog";
 import { trpc } from "@/lib/trpc";
 import { cn } from "@/lib/utils";
 import { parseFacts } from "@shared/const";
 import { lineSlug } from "@shared/lines";
-import { ArrowUpRight, ChevronLeft, FileText, ShoppingBag } from "lucide-react";
+import { ChevronLeft, FileText, ShoppingBag } from "lucide-react";
 import { useState } from "react";
 import { Link, useParams } from "wouter";
 
@@ -16,7 +16,6 @@ export default function ProductDetail() {
   const { slug = "" } = useParams<{ slug: string }>();
   const product = trpc.catalog.productBySlug.useQuery({ slug }, { retry: false });
   const catalog = trpc.catalog.publicProducts.useQuery();
-  const { labReportsUrl } = useStoreConfig();
   const add = useAddToCart();
   const [qty, setQty] = useState(1);
   const p = product.data;
@@ -141,16 +140,10 @@ export default function ProductDetail() {
                     Lab report{report.batch ? ` · Batch ${report.batch}` : ""}
                   </a>
                 ) : (
-                  <a
-                    href={labReportsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-ghost btn-sm"
-                  >
+                  <Link href="/lab-reports" className="btn btn-ghost btn-sm">
                     <FileText className="h-4 w-4" />
                     Lab reports
-                    <ArrowUpRight className="h-4 w-4 opacity-70" />
-                  </a>
+                  </Link>
                 )}
               </div>
 

@@ -11,9 +11,11 @@
  *   DATABASE_URL="…" pnpm seed           (desde una máquina que alcance la BD)
  *
  * Precios retail y mayorista del cliente; se cambian en /admin/products.
- * No carga reportes de laboratorio: esos se suben desde /admin/lab-reports.
+ * A los productos que crea les pone los COA que vienen en el sitio
+ * (shared/bundledReports.ts); los demás reportes se suben desde /admin/lab-reports.
  */
 import "dotenv/config";
+import { bundledReportsFor } from "@shared/bundledReports";
 import { LINES } from "@shared/lines";
 import * as db from "./db";
 
@@ -177,6 +179,20 @@ export async function seedCatalog(): Promise<void> {
       });
       created++;
       console.log(`+ ${line.collection} / ${s.name}`);
+
+      // Solo a productos recién creados: un reporte borrado desde el panel en
+      // un producto que ya existía no debe reaparecer.
+      const reports = bundledReportsFor(line.prefix, s.slug);
+      const product = reports.length > 0 ? await db.getProductBySlug(slug) : null;
+      for (const report of product ? reports : []) {
+        await db.createLabReport({
+          productId: product!.id,
+          ...report,
+          fileKey: "",
+          published: true,
+          sortOrder: 0,
+        });
+      }
     }
   }
 
