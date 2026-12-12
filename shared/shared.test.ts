@@ -90,7 +90,9 @@ describe("store rules", () => {
 
 describe("bundled lab reports", () => {
   const root = path.resolve(import.meta.dirname, "..");
-  const sql = readFileSync(path.join(root, "drizzle/0007_bundled_lab_reports.sql"), "utf8");
+  const sql = ["0007_bundled_lab_reports.sql", "0008_preroll_lab_reports.sql"]
+    .map(f => readFileSync(path.join(root, "drizzle", f), "utf8"))
+    .join("\n");
 
   it("ships every PDF in client/public, at the size it declares", () => {
     for (const group of BUNDLED_REPORT_GROUPS) {
@@ -100,7 +102,7 @@ describe("bundled lab reports", () => {
     }
   });
 
-  it("is loaded by migration 0007 for every line that shares it", () => {
+  it("is loaded by migrations 0007/0008 for every line that shares it", () => {
     for (const group of BUNDLED_REPORT_GROUPS) {
       for (const r of group.reports) {
         const stmt = sql.split("\n").find(l => l.includes(`'${r.fileUrl}'`));
@@ -117,6 +119,8 @@ describe("bundled lab reports", () => {
       bundledReportsFor("cbg-flower-30ct", "gelato")
     );
     expect(bundledReportsFor("disposable", "skunk-og")).toHaveLength(1);
+    expect(bundledReportsFor("pre-rolls", "skunk-og")).toHaveLength(1);
     expect(bundledReportsFor("pre-rolls", "gelato")).toHaveLength(0);
+    expect(bundledReportsFor("pre-roll-tube", "skunk-og")).toHaveLength(0);
   });
 });

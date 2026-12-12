@@ -3,12 +3,13 @@
  *
  * Cada grupo es un juego de COA del mismo laboratorio y lote, y se asigna a las
  * líneas que lo comparten: el COA de flor vale para la flor de 3.5G y para el
- * frasco de 30ct de la misma cepa; el de vape, para los Disposables.
+ * frasco de 30ct de la misma cepa; el de vape, para los Disposables; el de pre-roll, para los Pre-Rolls
+ * de 2 pack (no para Pre-Roll Tubes, que es otro producto).
  *
- * La migración 0007 los carga en una base existente y el seed en una base
- * nueva. Desde /admin/lab-reports se pueden editar, ocultar o reemplazar.
+ * Las migraciones 0007 y 0008 los cargan en una base existente y el seed en una
+ * base nueva. Desde /admin/lab-reports se pueden editar, ocultar o reemplazar.
  * Si cambias algo aquí, cambia también drizzle/0007_bundled_lab_reports.sql
- * (el test de shared/shared.test.ts compara los dos).
+ * o 0008 (el test de shared/shared.test.ts los compara).
  */
 export type BundledReportGroup = {
   /** Prefijos del slug de producto (las líneas de server/seed.ts). */
@@ -55,6 +56,21 @@ export const BUNDLED_REPORT_GROUPS: BundledReportGroup[] = [
       { strain: "gelato", fileUrl: "/coa/vape/gelato.pdf", fileName: "Gelato_vape.pdf", sizeBytes: 569921 },
       { strain: "toad-venom", fileUrl: "/coa/vape/toad-venom.pdf", fileName: "Toad_Venom_vape.pdf", sizeBytes: 569746 },
       { strain: "skunk-og", fileUrl: "/coa/vape/skunk-og.pdf", fileName: "Skunk_OG_vape.pdf", sizeBytes: 570207 },
+    ],
+  },
+  {
+    // Gelato todavía no tiene certificado de pre-roll.
+    lines: ["pre-rolls"],
+    title: "Certificate of Analysis · Pre-Rolls",
+    lab: "HiRes Labs",
+    batch: "PS270373-001",
+    testedOn: "2026-11-02",
+    reports: [
+      { strain: "socal-gas", fileUrl: "/coa/pre-roll/socal-gas.pdf", fileName: "SoCal_Gas_pre-rolls.pdf", sizeBytes: 755937 },
+      { strain: "og-kush", fileUrl: "/coa/pre-roll/og-kush.pdf", fileName: "OG_Kush_pre-rolls.pdf", sizeBytes: 808418 },
+      { strain: "king-louis", fileUrl: "/coa/pre-roll/king-louis.pdf", fileName: "King_Louis_pre-rolls.pdf", sizeBytes: 784831 },
+      { strain: "toad-venom", fileUrl: "/coa/pre-roll/toad-venom.pdf", fileName: "Toad_Venom_pre-rolls.pdf", sizeBytes: 782198 },
+      { strain: "skunk-og", fileUrl: "/coa/pre-roll/skunk-og.pdf", fileName: "Skunk_OG_pre-rolls.pdf", sizeBytes: 795096 },
     ],
   },
 ];
