@@ -90,7 +90,7 @@ describe("store rules", () => {
 
 describe("bundled lab reports", () => {
   const root = path.resolve(import.meta.dirname, "..");
-  const sql = ["0007_bundled_lab_reports.sql", "0009_preroll_cbg_report.sql"]
+  const sql = ["0007_bundled_lab_reports.sql", "0009_preroll_cbg_report.sql", "0010_flower_cbg_report.sql"]
     .map(f => readFileSync(path.join(root, "drizzle", f), "utf8"))
     .join("\n");
 
@@ -102,10 +102,10 @@ describe("bundled lab reports", () => {
     }
   });
 
-  it("is loaded by migrations 0007/0009 for every line that shares it", () => {
+  it("is loaded by migrations 0007/0009/0010 for every line that shares it", () => {
     for (const group of BUNDLED_REPORT_GROUPS) {
       for (const r of group.reports) {
-        const stmt = sql.split("\n").find(l => l.includes(`'${r.fileUrl}'`));
+        const stmt = sql.split("\n").find(l => l.includes(`,'${r.fileUrl}',`));
         expect(stmt, r.fileUrl).toBeDefined();
         expect(stmt).toContain(`'${group.lab}'`);
         expect(stmt).toContain(group.batch ? `'${group.batch}'` : ",NULL,");
@@ -121,8 +121,8 @@ describe("bundled lab reports", () => {
     expect(bundledReportsFor("disposable", "skunk-og")).toHaveLength(1);
   });
 
-  it("gives every pre-roll, 2 pack and tube, the one shared certificate", () => {
-    for (const line of ["pre-rolls", "pre-roll-tube"]) {
+  it("gives every pre-roll and every flower jar one shared certificate per kind", () => {
+    for (const line of ["pre-rolls", "pre-roll-tube", "cbg-flower", "cbg-flower-30ct"]) {
       for (const strain of ["socal-gas", "og-kush", "king-louis", "gelato", "toad-venom", "skunk-og"]) {
         const reports = bundledReportsFor(line, strain);
         expect(reports, `${line}-${strain}`).toHaveLength(1);

@@ -6,10 +6,10 @@
  * frasco de 30ct de la misma cepa; el de vape, para los Disposables; el de pre-roll, para todos los baretos
  * (Pre-Rolls de 2 pack y Pre-Roll Tubes).
  *
- * Las migraciones 0007 y 0009 los cargan en una base existente y el seed en una
+ * Las migraciones 0007, 0009 y 0010 los cargan en una base existente y el seed en una
  * base nueva. Desde /admin/lab-reports se pueden editar, ocultar o reemplazar.
  * Si cambias algo aquí, cambia también drizzle/0007_bundled_lab_reports.sql
- * o 0009 (el test de shared/shared.test.ts los compara).
+ * 0009 o 0010 (el test de shared/shared.test.ts los compara).
  */
 export type BundledReportGroup = {
   /** Prefijos del slug de producto (las líneas de server/seed.ts). */
@@ -31,17 +31,21 @@ export type BundledReportGroup = {
 
 export const BUNDLED_REPORT_GROUPS: BundledReportGroup[] = [
   {
+    // Un mismo COA (muestra "CBG 2 Flower", sin número de lote) para toda la
+    // flor: el PDF es idéntico y solo cambia el nombre del archivo por cepa.
+    // Reemplaza a los de HiRes Labs (coa/flower), que la migración 0010 oculta.
     lines: ["cbg-flower", "cbg-flower-30ct"],
-    title: "Certificate of Analysis",
-    lab: "HiRes Labs",
-    batch: "PS270373-001",
-    testedOn: "2026-11-02",
+    title: "Certificate of Analysis · CBG Flower",
+    lab: "FESA Labs",
+    batch: "",
+    testedOn: "2026-08-21",
     reports: [
-      { strain: "socal-gas", fileUrl: "/coa/flower/socal-gas.pdf", fileName: "SoCal_Gas_flower.pdf", sizeBytes: 344759 },
-      { strain: "og-kush", fileUrl: "/coa/flower/og-kush.pdf", fileName: "OG_Kush.pdf", sizeBytes: 344992 },
-      { strain: "king-louis", fileUrl: "/coa/flower/king-louis.pdf", fileName: "King_Louis.pdf", sizeBytes: 344643 },
-      { strain: "gelato", fileUrl: "/coa/flower/gelato.pdf", fileName: "Gelato_flower.pdf", sizeBytes: 344455 },
-      { strain: "toad-venom", fileUrl: "/coa/flower/toad-venom.pdf", fileName: "Toad_Venom.pdf", sizeBytes: 344550 },
+      { strain: "socal-gas", fileUrl: "/coa/flower-cbg/socal-gas.pdf", fileName: "SoCal_GAS.pdf", sizeBytes: 218354 },
+      { strain: "og-kush", fileUrl: "/coa/flower-cbg/og-kush.pdf", fileName: "OG_Kush.pdf", sizeBytes: 218354 },
+      { strain: "king-louis", fileUrl: "/coa/flower-cbg/king-louis.pdf", fileName: "King_Louis.pdf", sizeBytes: 218354 },
+      { strain: "gelato", fileUrl: "/coa/flower-cbg/gelato.pdf", fileName: "Gelato.pdf", sizeBytes: 218354 },
+      { strain: "toad-venom", fileUrl: "/coa/flower-cbg/toad-venom.pdf", fileName: "Toad_Venom.pdf", sizeBytes: 218354 },
+      { strain: "skunk-og", fileUrl: "/coa/flower-cbg/skunk-og.pdf", fileName: "Skunk_OG.pdf", sizeBytes: 218354 },
     ],
   },
   {
