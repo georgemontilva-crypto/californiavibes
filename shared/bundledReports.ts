@@ -3,19 +3,20 @@
  *
  * Cada grupo es un juego de COA del mismo laboratorio y lote, y se asigna a las
  * líneas que lo comparten: el COA de flor vale para la flor de 3.5G y para el
- * frasco de 30ct de la misma cepa; el de vape, para los Disposables; el de pre-roll, para los Pre-Rolls
- * de 2 pack (no para Pre-Roll Tubes, que es otro producto).
+ * frasco de 30ct de la misma cepa; el de vape, para los Disposables; el de pre-roll, para todos los baretos
+ * (Pre-Rolls de 2 pack y Pre-Roll Tubes).
  *
- * Las migraciones 0007 y 0008 los cargan en una base existente y el seed en una
+ * Las migraciones 0007 y 0009 los cargan en una base existente y el seed en una
  * base nueva. Desde /admin/lab-reports se pueden editar, ocultar o reemplazar.
  * Si cambias algo aquí, cambia también drizzle/0007_bundled_lab_reports.sql
- * o 0008 (el test de shared/shared.test.ts los compara).
+ * o 0009 (el test de shared/shared.test.ts los compara).
  */
 export type BundledReportGroup = {
   /** Prefijos del slug de producto (las líneas de server/seed.ts). */
   lines: string[];
   title: string;
   lab: string;
+  /** Vacío si el certificado no trae número de lote. */
   batch: string;
   /** YYYY-MM-DD */
   testedOn: string;
@@ -59,18 +60,21 @@ export const BUNDLED_REPORT_GROUPS: BundledReportGroup[] = [
     ],
   },
   {
-    // Gelato todavía no tiene certificado de pre-roll.
-    lines: ["pre-rolls"],
+    // Un mismo COA (muestra "CBG Preroll", sin número de lote) para todos los
+    // baretos: el PDF es idéntico y solo cambia el nombre del archivo por cepa.
+    // Reemplaza a los de HiRes Labs (coa/pre-roll), que la migración 0009 oculta.
+    lines: ["pre-rolls", "pre-roll-tube"],
     title: "Certificate of Analysis · Pre-Rolls",
-    lab: "HiRes Labs",
-    batch: "PS270373-001",
-    testedOn: "2026-11-02",
+    lab: "FESA Labs",
+    batch: "",
+    testedOn: "2026-12-14",
     reports: [
-      { strain: "socal-gas", fileUrl: "/coa/pre-roll/socal-gas.pdf", fileName: "SoCal_Gas_pre-rolls.pdf", sizeBytes: 755937 },
-      { strain: "og-kush", fileUrl: "/coa/pre-roll/og-kush.pdf", fileName: "OG_Kush_pre-rolls.pdf", sizeBytes: 808418 },
-      { strain: "king-louis", fileUrl: "/coa/pre-roll/king-louis.pdf", fileName: "King_Louis_pre-rolls.pdf", sizeBytes: 784831 },
-      { strain: "toad-venom", fileUrl: "/coa/pre-roll/toad-venom.pdf", fileName: "Toad_Venom_pre-rolls.pdf", sizeBytes: 782198 },
-      { strain: "skunk-og", fileUrl: "/coa/pre-roll/skunk-og.pdf", fileName: "Skunk_OG_pre-rolls.pdf", sizeBytes: 795096 },
+      { strain: "socal-gas", fileUrl: "/coa/pre-roll-cbg/socal-gas.pdf", fileName: "SoCal_GAS.pdf", sizeBytes: 123461 },
+      { strain: "og-kush", fileUrl: "/coa/pre-roll-cbg/og-kush.pdf", fileName: "OG_Kush.pdf", sizeBytes: 123461 },
+      { strain: "king-louis", fileUrl: "/coa/pre-roll-cbg/king-louis.pdf", fileName: "King_Louis.pdf", sizeBytes: 123461 },
+      { strain: "gelato", fileUrl: "/coa/pre-roll-cbg/gelato.pdf", fileName: "Gelato.pdf", sizeBytes: 123461 },
+      { strain: "toad-venom", fileUrl: "/coa/pre-roll-cbg/toad-venom.pdf", fileName: "Toad_Venom.pdf", sizeBytes: 123461 },
+      { strain: "skunk-og", fileUrl: "/coa/pre-roll-cbg/skunk-og.pdf", fileName: "Skunk_OG.pdf", sizeBytes: 123461 },
     ],
   },
 ];
@@ -83,7 +87,7 @@ export function bundledReportsFor(linePrefix: string, strain: string) {
       .map(r => ({
         title: g.title,
         lab: g.lab,
-        batch: g.batch,
+        batch: g.batch || null,
         testedOn: g.testedOn,
         fileUrl: r.fileUrl,
         fileName: r.fileName,

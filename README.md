@@ -139,7 +139,9 @@ botón **Repair file links** de `/admin/lab-reports` las reescribe.
 - **Lab Reports**: elegir el producto y subir el PDF. Sale en la página del
   producto y en `/lab-reports`. Los COA de CBG Flower (3.5G y 30ct comparten el
   mismo) y de Disposables vienen dentro del sitio en `client/public/coa/` y se
-  cargan solos con la migración 0007 (lista en `shared/bundledReports.ts`).
+  cargan solos con la migración 0007 (lista en `shared/bundledReports.ts`). Todos los
+  baretos (Pre-Rolls y Pre-Roll Tubes) llevan un mismo COA de FESA Labs
+  (`coa/pre-roll-cbg/`, migración 0009).
 - **Videos**: clips verticales (9:16) en MP4. El marcado con estrella sale en el
   hero del Home; los demás, en la sección "Catch the vibes".
 - **Store settings**: envío fijo, envío

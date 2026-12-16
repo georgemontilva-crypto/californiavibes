@@ -90,7 +90,7 @@ describe("store rules", () => {
 
 describe("bundled lab reports", () => {
   const root = path.resolve(import.meta.dirname, "..");
-  const sql = ["0007_bundled_lab_reports.sql", "0008_preroll_lab_reports.sql"]
+  const sql = ["0007_bundled_lab_reports.sql", "0009_preroll_cbg_report.sql"]
     .map(f => readFileSync(path.join(root, "drizzle", f), "utf8"))
     .join("\n");
 
@@ -102,13 +102,13 @@ describe("bundled lab reports", () => {
     }
   });
 
-  it("is loaded by migrations 0007/0008 for every line that shares it", () => {
+  it("is loaded by migrations 0007/0009 for every line that shares it", () => {
     for (const group of BUNDLED_REPORT_GROUPS) {
       for (const r of group.reports) {
         const stmt = sql.split("\n").find(l => l.includes(`'${r.fileUrl}'`));
         expect(stmt, r.fileUrl).toBeDefined();
         expect(stmt).toContain(`'${group.lab}'`);
-        expect(stmt).toContain(`'${group.batch}'`);
+        expect(stmt).toContain(group.batch ? `'${group.batch}'` : ",NULL,");
         for (const line of group.lines) expect(stmt).toContain(`'${line}-${r.strain}'`);
       }
     }
@@ -119,8 +119,16 @@ describe("bundled lab reports", () => {
       bundledReportsFor("cbg-flower-30ct", "gelato")
     );
     expect(bundledReportsFor("disposable", "skunk-og")).toHaveLength(1);
-    expect(bundledReportsFor("pre-rolls", "skunk-og")).toHaveLength(1);
-    expect(bundledReportsFor("pre-rolls", "gelato")).toHaveLength(0);
-    expect(bundledReportsFor("pre-roll-tube", "skunk-og")).toHaveLength(0);
+  });
+
+  it("gives every pre-roll, 2 pack and tube, the one shared certificate", () => {
+    for (const line of ["pre-rolls", "pre-roll-tube"]) {
+      for (const strain of ["socal-gas", "og-kush", "king-louis", "gelato", "toad-venom", "skunk-og"]) {
+        const reports = bundledReportsFor(line, strain);
+        expect(reports, `${line}-${strain}`).toHaveLength(1);
+        expect(reports[0].lab).toBe("FESA Labs");
+        expect(reports[0].batch).toBeNull();
+      }
+    }
   });
 });
