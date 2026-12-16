@@ -78,6 +78,13 @@
       "when": 1797445000000,
       "tag": "0010_flower_cbg_report",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "5",
+      "when": 1797447000000,
+      "tag": "0011_only_new_coa_flower_prerolls",
+      "breakpoints": true
     }
   ]
 }
