@@ -85,6 +85,13 @@
       "when": 1797447000000,
       "tag": "0011_only_new_coa_flower_prerolls",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "5",
+      "when": 1798598000000,
+      "tag": "0012_og_kush_prerolls_1_5g",
+      "breakpoints": true
     }
   ]
 }

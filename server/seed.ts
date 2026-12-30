@@ -138,6 +138,15 @@ const CATALOG: SeedLine[] = [
   },
 ];
 
+/** OG Kush 2 pack: cada pre-roll es de 1.5G, no de 1G como el resto de la línea. */
+const TEXT_OVERRIDES: Record<string, [string, string][]> = {
+  "pre-rolls-og-kush": [
+    ["2 × 1G", "2 × 1.5G"],
+    ["each one gram", "each 1.5 grams"],
+    ["2 × 1 G (2 G total)", "2 × 1.5 G (3 G total)"],
+  ],
+};
+
 export async function seedCatalog(): Promise<void> {
   let created = 0;
 
@@ -158,15 +167,19 @@ export async function seedCatalog(): Promise<void> {
         continue;
       }
 
+      // Excepciones por producto al texto de la línea (igual que la migración 0012).
+      const fix = (text: string) =>
+        (TEXT_OVERRIDES[slug] ?? []).reduce((t, [from, to]) => t.replace(from, to), text);
+
       await db.createProduct({
         slug,
         name: s.name,
         collection: line.collection,
-        subtitle: line.subtitle,
+        subtitle: fix(line.subtitle),
         strain: line.withStrainType ? STRAIN_TYPE[s.slug] ?? null : null,
         accentColor: s.accent,
-        description: line.describe(s.name),
-        facts: line.facts.join("\n"),
+        description: fix(line.describe(s.name)),
+        facts: fix(line.facts.join("\n")),
         // La foto viaja con el sitio, así que no hay clave de R2 que borrar.
         imageUrl: `/products/${slug}.webp`,
         imageKey: null,
