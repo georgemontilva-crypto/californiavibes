@@ -138,13 +138,15 @@ const CATALOG: SeedLine[] = [
   },
 ];
 
-/** OG Kush 2 pack: cada pre-roll es de 1.5G, no de 1G como el resto de la línea. */
+/** Pre-rolls 2 pack de 1.5G cada uno (3G en total), no de 1G como el resto de la línea. */
+const PREROLL_1_5G: [string, string][] = [
+  ["2 × 1G", "2 × 1.5G"],
+  ["each one gram", "each 1.5 grams"],
+  ["2 × 1 G (2 G total)", "2 × 1.5 G (3 G total)"],
+];
 const TEXT_OVERRIDES: Record<string, [string, string][]> = {
-  "pre-rolls-og-kush": [
-    ["2 × 1G", "2 × 1.5G"],
-    ["each one gram", "each 1.5 grams"],
-    ["2 × 1 G (2 G total)", "2 × 1.5 G (3 G total)"],
-  ],
+  "pre-rolls-og-kush": PREROLL_1_5G,
+  "pre-rolls-socal-gas": PREROLL_1_5G,
 };
 
 export async function seedCatalog(): Promise<void> {
@@ -167,7 +169,7 @@ export async function seedCatalog(): Promise<void> {
         continue;
       }
 
-      // Excepciones por producto al texto de la línea (igual que la migración 0012).
+      // Excepciones por producto al texto de la línea (igual que las migraciones 0012 y 0013).
       const fix = (text: string) =>
         (TEXT_OVERRIDES[slug] ?? []).reduce((t, [from, to]) => t.replace(from, to), text);
 
