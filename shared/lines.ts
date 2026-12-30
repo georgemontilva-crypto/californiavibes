@@ -32,9 +32,9 @@ export const LINES: LineInfo[] = [
   {
     name: "Pre-Rolls",
     slug: "pre-rolls",
-    format: "2-pack · 2 × 1G · Blue Lotus infused",
+    format: "2-pack · 2 × 1.5G · Blue Lotus infused",
     blurb:
-      "Two one-gram pre-rolls of our premium botanical blend, infused with blue lotus.",
+      "Two 1.5-gram pre-rolls of our premium botanical blend, infused with blue lotus.",
   },
   {
     name: "Pre-Roll Tubes",

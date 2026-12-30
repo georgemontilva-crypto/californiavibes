@@ -17,7 +17,7 @@ const FORMATS = [
   {
     term: "Pre-Rolls",
     detail:
-      "A 2-pack of one-gram pre-rolls made from our premium botanical blend and infused with blue lotus.",
+      "A 2-pack of 1.5-gram pre-rolls made from our premium botanical blend and infused with blue lotus.",
   },
   {
     term: "Pre-Roll Tubes",

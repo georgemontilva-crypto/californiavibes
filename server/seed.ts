@@ -91,14 +91,14 @@ const CATALOG: SeedLine[] = [
   {
     collection: "Pre-Rolls",
     prefix: "pre-rolls",
-    subtitle: "2-pack · 2 × 1G · Blue Lotus infused",
+    subtitle: "2-pack · 2 × 1.5G · Blue Lotus infused",
     priceCents: 1999,
     wholesalePriceCents: 999,
     describe: name =>
-      `Two ${name} pre-rolls of our premium botanical blend, each one gram and infused with blue lotus. THC free and lab tested. Smoke less. Feel more.`,
+      `Two ${name} pre-rolls of our premium botanical blend, each 1.5 grams and infused with blue lotus. THC free and lab tested. Smoke less. Feel more.`,
     facts: [
       "Count: 2 pre-rolls",
-      "Net weight: 2 × 1 G (2 G total)",
+      "Net weight: 2 × 1.5 G (3 G total)",
       "Blend: Premium botanical blend, blue lotus infused",
       "THC: Free",
       "Lab tested: Yes",
@@ -138,17 +138,6 @@ const CATALOG: SeedLine[] = [
   },
 ];
 
-/** Pre-rolls 2 pack de 1.5G cada uno (3G en total), no de 1G como el resto de la línea. */
-const PREROLL_1_5G: [string, string][] = [
-  ["2 × 1G", "2 × 1.5G"],
-  ["each one gram", "each 1.5 grams"],
-  ["2 × 1 G (2 G total)", "2 × 1.5 G (3 G total)"],
-];
-const TEXT_OVERRIDES: Record<string, [string, string][]> = {
-  "pre-rolls-og-kush": PREROLL_1_5G,
-  "pre-rolls-socal-gas": PREROLL_1_5G,
-};
-
 export async function seedCatalog(): Promise<void> {
   let created = 0;
 
@@ -169,19 +158,15 @@ export async function seedCatalog(): Promise<void> {
         continue;
       }
 
-      // Excepciones por producto al texto de la línea (igual que las migraciones 0012 y 0013).
-      const fix = (text: string) =>
-        (TEXT_OVERRIDES[slug] ?? []).reduce((t, [from, to]) => t.replace(from, to), text);
-
       await db.createProduct({
         slug,
         name: s.name,
         collection: line.collection,
-        subtitle: fix(line.subtitle),
+        subtitle: line.subtitle,
         strain: line.withStrainType ? STRAIN_TYPE[s.slug] ?? null : null,
         accentColor: s.accent,
-        description: fix(line.describe(s.name)),
-        facts: fix(line.facts.join("\n")),
+        description: line.describe(s.name),
+        facts: line.facts.join("\n"),
         // La foto viaja con el sitio, así que no hay clave de R2 que borrar.
         imageUrl: `/products/${slug}.webp`,
         imageKey: null,
